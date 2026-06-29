@@ -1,0 +1,11 @@
+1,Aaron,M,95
+2,Jane,F,88
+3,Michael,M,72
+4,Sarah,F,91
+5,Chris,M,65
+6,Emily,F,84
+7,David,M,77
+8,Jessica,F,99
+9,Brian,M,58
+10,Ashley,F,81
+11,Ruby,F,78.0
