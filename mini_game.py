@@ -1,34 +1,52 @@
+class Room:
+    def __init__(self, description, exits, items=None):
+        self.description = description
+        self.exits = exits
+        self.items = list(items or [])
+
+    def __getitem__(self, key):
+        return getattr(self, key)
+
+    def __setitem__(self, key, value):
+        setattr(self, key, value)
+
+
 rooms = {
-    "outside": {
-        "description": "You are outside a dark stone house. A path leads north.",
-        "exits": {"north": "foyer"},
-        "items": []
-    },
-    "foyer": {
-        "description": "You are in the foyer. Dust covers the floor. Doors lead east and west.",
-        "exits": {"south": "outside", "east": "library", "west": "kitchen"},
-        "items": ["key"]
-    },
-    "library": {
-        "description": "Tall bookshelves surround you. One book seems oddly out of place.",
-        "exits": {"west": "foyer", "north": "secret room"},
-        "items": ["book"]
-    },
-    "kitchen": {
-        "description": "You are in an old kitchen. A locked trapdoor is on the floor.",
-        "exits": {"east": "foyer", "down": "cellar"},
-        "items": ["lantern"]
-    },
-    "secret room": {
-        "description": "You found a secret room filled with ancient markings ooo wonder if that will be relevent.",
-        "exits": {"south": "library"},
-        "items": ["treasure"]
-    },
-    "cellar": {
-        "description": "The cellar is dark and cold. Something shiny rests in the corner.",
-        "exits": {"up": "kitchen"},
-        "items": ["coin"]
-    }
+    "outside": Room(
+        "You are outside a dark stone house. A path leads north.",
+        {"north": "foyer"},
+        []
+    ),
+    "foyer": Room(
+        "You are in the foyer. Dust covers the floor. Doors lead east and west.",
+        {"south": "outside", "east": "library", "west": "kitchen"},
+        ["key"]
+    ),
+    "library": Room(
+        "Tall bookshelves surround you. One book seems oddly out of place.",
+        {"west": "foyer", "north": "secret room", "east": "Garden"},
+        ["book"]
+    ),
+    "Garden": Room(
+        "You are in a beautiful Garden. it is peaceful.",
+        {"west": "library"},
+        []
+    ),
+    "kitchen": Room(
+        "You are in an old kitchen. A locked trapdoor is on the floor.",
+        {"east": "foyer", "down": "cellar"},
+        ["lantern"]
+    ),
+    "secret room": Room(
+        "You found a secret room filled with ancient markings ooo wonder if that will be relevent.",
+        {"south": "library"},
+        ["treasure"]
+    ),
+    "cellar": Room(
+        "The cellar is dark and cold. Something shiny rests in the corner.",
+        {"up": "kitchen"},
+        ["coin"]
+    )
 }
 
 current_room = "outside"
